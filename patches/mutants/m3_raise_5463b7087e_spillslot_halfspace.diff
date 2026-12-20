@@ -1,0 +1,11 @@
+--- a/cranelift/codegen/src/machinst/abi.rs
++++ b/cranelift/codegen/src/machinst/abi.rs
+@@ -2376,7 +2376,7 @@
+         // issue here. Note that RA2 also uses the top half of the
+         // spillslot space as temporary indices during cyclic move
+         // resolution, hence the `/ 2`.
+-        if spillslots > SpillSlot::MAX / 2 {
++        if spillslots > SpillSlot::MAX {
+             return Err(CodegenError::ImplLimitExceeded);
+         }
+         let bytes = M::word_bytes();

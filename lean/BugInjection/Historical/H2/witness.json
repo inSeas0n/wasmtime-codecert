@@ -1,0 +1,21 @@
+{
+  "bug_id": "H2",
+  "category": "Historical",
+  "title": "x64 LabelUse::JmpRel32 max_neg_range omits 4-byte PC-end offset causing i32 displacement wrap",
+  "upstream_ref": "GHSA-wpp4-fx5c-2pjv / CVE-2026-147386 (fix 5ecf29854a)",
+  "source_location": "cranelift/codegen/src/isa/x64/inst/mod.rs:1735,1750-1766",
+  "spec_predicate": "S3_X64JmpRel32Sound",
+  "disproof_theorem": "BugInjection.Historical.H2.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H2.nonvacuous",
+  "witness_token": "WITNESS_H2_X64_JMPREL32_NEG_WRAP",
+  "rust_test": "test_witness_h2_x64_jmprel32_neg_wrap",
+  "witness": {
+    "use_offset": 2147483645,
+    "label_offset": 0,
+    "disp_pc_end": -2147483649
+  },
+  "expected_behavior": "JmpRel32 max_neg_range is 0x8000_0000 - 4 and patch enforces i32::try_from",
+  "mutant_behavior": "max_neg_range = 0x8000_0000 accepts use_offset = 0x7fff_fffd, label_offset = 0, wrapping disp -2^31 - 1 to +2^31 - 1",
+  "patch": "patches/historical/h2_revert_5ecf29854a_x64_jmprel32_neg.diff",
+  "patch_sha256": "863e408b4163f8f1cf84a1daa17d14a3d03eb38d501786d24cf496b8a92f5555"
+}

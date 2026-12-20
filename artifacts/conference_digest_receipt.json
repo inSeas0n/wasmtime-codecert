@@ -1,0 +1,27 @@
+{
+  "schema": "connectome.conference.digest.v1",
+  "ok": true,
+  "verdict": "DIGEST_EXPORTED",
+  "campaign_id": "wasmtime-codecert",
+  "max_bytes": 6144,
+  "digest_bytes": 3602,
+  "truncated": true,
+  "verified_total": 38,
+  "verified_included": 22,
+  "graveyard_total": 0,
+  "graveyard_included": 0,
+  "formal_dead_ends_total": 0,
+  "formal_dead_ends_included": 0,
+  "rendered": "# Virtual Conference Digest: wasmtime-codecert\nverified=22/38 | graveyard=0/0 (redacted) | formal_dead_ends=0/0 (redacted)\n\n## Verified Entries\n- [exact_test_pass] cve_reintro_9_of_9_caught_isolated (WasmtimeCodeCert, vnb_cfbf1ad4): 9/9 Historical (H1-H6) and Mutant (M1-M3) Wasmtime/Cranelift patches caught with canonical WITNESS_* tokens in isolated TemporaryDirector...\n- [lean_kernel] BugInjection.Proofs.all_historical_disproofs (WasmtimeCodeCert, vnb_564252e5): combined H1..H6 historical CVE disproof bundle\n- [lean_kernel] BugInjection.Proofs.all_mutant_disproofs (WasmtimeCodeCert, vnb_d1cc5131): combined M1..M3 security mutant disproof bundle\n- [lean_kernel] BugInjection.Mutants.M3.disproof (WasmtimeCodeCert, vnb_f5204125): not S2_SpillSlotHalfSpaceDisjoint M3.checkSpillSlotsFullCapMutant\n- [lean_kernel] BugInjection.Mutants.M2.disproof (WasmtimeCodeCert, vnb_09928a0e): not S4_AddendInclusiveI32Sound M2.addendWrappingPatchMutant\n- [lean_kernel] BugInjection.Mutants.M1.disproof (WasmtimeCodeCert, vnb_e1fec416): not S5_MachBufCurOffAndVeneerSound M1.curOffsetMutant M1.finishVeneersAfterConstantsMutant\n- [lean_kernel] BugInjection.Historical.H6.disproof (WasmtimeCodeCert, vnb_94f070f3): not S9_BulkMemSpectreContainment H6.spectreGuardBulkMemMutant\n- [lean_kernel] BugInjection.Historical.H3.disproof (WasmtimeCodeCert, vnb_5ed468f3): not S6_AArch64RegScaledEquiv H3.regScaledGuardMutant\n- [lean_kernel] BugInjection.Historical.H5.disproof (WasmtimeCodeCert, vnb_9cb901e6): not S8_LicmFuelNonAmplify H5.activeLoopDepthMutant\n- [lean_kernel] BugInjection.Historical.H4.disproof (WasmtimeCodeCert, vnb_ef150347): not S7_SSAValueCheckedBijection H4.allocEntityMutant\n- [lean_kernel] BugInjection.Historical.H2.disproof (WasmtimeCodeCert, vnb_2fe654e1): not S3_X64JmpRel32Sound H2.x64JmpRel32InRangeMutant\n- [lean_kernel] BugInjection.Historical.H1.disproof (WasmtimeCodeCert, vnb_704cacc0): not S1_SpillSlot24BitInjective H1.checkSpillSlotsMutant\n- [lean_kernel] WasmtimeCodeCert.Proofs.bulkmem_spectre_oob_squashes_to_zero (WasmtimeCodeCert, vnb_ac7b84b4): out-of-bounds bulk memory paths squash transiently to (0, 0)\n- [lean_kernel] WasmtimeCodeCert.Proofs.bulkmem_spectre_inbounds_preserves (WasmtimeCodeCert, vnb_d28428e2): in-bounds bulk memory accesses preserve exact (idx, len)\n- [lean_kernel] WasmtimeCodeCert.Proofs.licm_fuel_non_amplify (WasmtimeCodeCert, vnb_0bb14f3a): S8_LicmFuelNonAmplify activeLoopDepth (GHSA-pv4f-cfmc-gph7)\n- [lean_kernel] WasmtimeCodeCert.Proofs.bulkmem_spectre_containment (WasmtimeCodeCert, vnb_6e5b41e7): S9_BulkMemSpectreContainment spectreGuardBulkMem (GHSA-2w65-gj86-pqc2)\n- [lean_kernel] WasmtimeCodeCert.Proofs.licm_cold_block_never_hoists (WasmtimeCodeCert, vnb_74cbc6dd): cold blocks always have activeLoopDepth = 0\n- [lean_kernel] WasmtimeCodeCert.Proofs.ssa_value_checked_bijection (WasmtimeCodeCert, vnb_e311a058): S7_SSAValueCheckedBijection allocEntityChecked (GHSA-897f-g5gm-fmxm)\n- [lean_kernel] WasmtimeCodeCert.Proofs.ssa_value_parser_subset (WasmtimeCodeCert, vnb_e481ac80): Value::with_number (< u32::MAX / 2) embeds into allocEntityChecked\n- [lean_kernel] WasmtimeCodeCert.Proofs.ssa_packed_option_roundtrip (WasmtimeCodeCert, vnb_ecc3e8d5): PackedOption expand(pack(some h)) = some h without NONE collision\n- [lean_kernel] WasmtimeCodeCert.Proofs.loadTy_bytes_lt_two_pow_64 (WasmtimeCodeCert, vnb_1457f191): loadTy.bytes < 2^64 for all scalar integer CLIF types\n- [lean_kernel] WasmtimeCodeCert.Proofs.bitvec64_shiftLeft_eq_mul_pow (WasmtimeCodeCert, vnb_618c5541): BitVec 64 left shift equals multiplication by 2^s for s < 64\n",
+  "sources_present": {
+    "verified_notebook": true,
+    "graveyard_exact": true,
+    "failure_memory": true
+  },
+  "generated_utc": "2026-12-20T09:51:46Z",
+  "warnings": [],
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "global_telemetry_redacted": true,
+  "raw_digest_bytes": 6132
+}

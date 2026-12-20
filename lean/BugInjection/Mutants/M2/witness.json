@@ -1,0 +1,21 @@
+{
+  "bug_id": "M2",
+  "category": "Mutants",
+  "title": "AArch64 LabelUse::PCRel32 drops addend-inclusive i32::try_from check allowing wrapping_add overflow",
+  "upstream_ref": "5ecf29854a (aarch64/s390x/pulley addend check mutant)",
+  "source_location": "cranelift/codegen/src/isa/aarch64/inst/mod.rs:3372-3378",
+  "spec_predicate": "S4_AddendInclusiveI32Sound",
+  "disproof_theorem": "BugInjection.Mutants.M2.disproof",
+  "nonvacuity_theorem": "BugInjection.Mutants.M2.nonvacuous",
+  "witness_token": "WITNESS_M2_ADDEND_WRAPPING_OVERFLOW",
+  "rust_test": "test_witness_m2_addend_wrapping_overflow",
+  "witness": {
+    "pc_rel": -2147483648,
+    "addend": -1,
+    "wrapped_i32": 2147483647
+  },
+  "expected_behavior": "LabelUse::PCRel32::patch rejects pc_rel + addend outside [i32::MIN, i32::MAX]",
+  "mutant_behavior": "wrapping_add silently wraps pc_rel=-2147483648 + addend=-1 (and +4 + i32::MAX) across the i32 boundary",
+  "patch": "patches/mutants/m2_drop_5ecf29854a_aarch64_addend_check.diff",
+  "patch_sha256": "a297c681d8cc7d4407b7f3c8c6abfb80f6fece80c08f6dc31f9889ad51f51d72"
+}

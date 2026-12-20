@@ -1,0 +1,45 @@
+# Registry of Mutants Wasmtime/Cranelift bugs (`lean/BugInjection/Mutants/README.md`).
+# Modeled on `google-deepmind/code-verification` `BugInjection/*/bugs.toml`.
+
+[base]
+wasmtime_repo = "https://github.com/bytecodealliance/wasmtime"
+wasmtime_commit = "150776ea0b44aca413f97aa259968c9c7da83649"
+
+[[bug]]
+id = "M1"
+folder = "M1"
+title = "MachBuffer drops 4 GiB cur_offset check and skips emit_pending_veneers before constants"
+upstream_ref = "5ecf29854a + #15614 (a634bd2ce0) security mutant"
+source_location = "cranelift/codegen/src/machinst/buffer.rs:595,2580-2583"
+patch = "patches/mutants/m1_drop_5ecf29854a_machbuf_curoff_veneer.diff"
+patch_sha256 = "6c8e389a2fbc7fd5fd895468cf92a3278edcc64861651e49fb7fd74da756b917"
+witness_token = "WITNESS_M1_MACHBUF_CUROFF_VENEER_ORDER"
+disproof_theorem = "BugInjection.Mutants.M1.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.M1.nonvacuous"
+witness = "M1/witness.json"
+
+[[bug]]
+id = "M2"
+folder = "M2"
+title = "AArch64 LabelUse::PCRel32 drops addend-inclusive i32::try_from check allowing wrapping_add overflow"
+upstream_ref = "5ecf29854a (aarch64/s390x/pulley addend check mutant)"
+source_location = "cranelift/codegen/src/isa/aarch64/inst/mod.rs:3372-3378"
+patch = "patches/mutants/m2_drop_5ecf29854a_aarch64_addend_check.diff"
+patch_sha256 = "a297c681d8cc7d4407b7f3c8c6abfb80f6fece80c08f6dc31f9889ad51f51d72"
+witness_token = "WITNESS_M2_ADDEND_WRAPPING_OVERFLOW"
+disproof_theorem = "BugInjection.Mutants.M2.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.M2.nonvacuous"
+witness = "M2/witness.json"
+
+[[bug]]
+id = "M3"
+folder = "M3"
+title = "Callee::compute_frame_layout raises cap from SpillSlot::MAX / 2 to SpillSlot::MAX colliding with RA2 temps"
+upstream_ref = "5463b7087e (RA2 half-space cyclic-move reserve mutant)"
+source_location = "cranelift/codegen/src/machinst/abi.rs:2379"
+patch = "patches/mutants/m3_raise_5463b7087e_spillslot_halfspace.diff"
+patch_sha256 = "a36d76157135b6aeb058730110ed17284e4569b0c3093c7ce196d94d68d4a2cd"
+witness_token = "WITNESS_M3_SPILLSLOT_HALFSPACE_COLLISION"
+disproof_theorem = "BugInjection.Mutants.M3.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.M3.nonvacuous"
+witness = "M3/witness.json"

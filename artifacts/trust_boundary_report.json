@@ -1,0 +1,616 @@
+{
+  "schema_version": "wasmtime-codecert-trust-boundary-v1",
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "ok": true,
+  "violations": [],
+  "max_unverified_ratio": 0.05,
+  "beta_audit": 0.013791,
+  "beta_audit_percent": 1.3791,
+  "combined_tier1_tier2_ratio": 0.059012,
+  "combined_tier1_tier2_percent": 5.9012,
+  "counts": {
+    "total_code_loc": 3118,
+    "verified_lean_loc": 1261,
+    "disjoint_proof_lean_loc": 1120,
+    "safe_host_loc": 1814,
+    "safe_rust_loc": 863,
+    "safe_python_loc": 951,
+    "boundary_loc": 43,
+    "tier1_security_spec_loc": 43,
+    "rust_unsafe_loc": 0,
+    "lean_forbidden_loc": 0,
+    "c_ffi_loc": 0,
+    "tier2_model_loc": 141,
+    "combined_tier1_tier2_loc": 184,
+    "files_scanned": 52
+  },
+  "packet_utf8_bytes": 2314,
+  "packet_max_bytes": 8192,
+  "boundary_items": [
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 23,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S1_SpillSlot24BitInjective (acceptFn : Nat \u2192 Bool) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 30,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S2_SpillSlotHalfSpaceDisjoint (acceptFn : Nat \u2192 Bool) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 37,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S3_X64JmpRel32Sound (inRangeFn : Nat \u2192 Nat \u2192 Bool) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 43,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S4_AddendInclusiveI32Sound (patchFn : Int \u2192 Int \u2192 Option Int) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 49,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S5_MachBufCurOffAndVeneerSound"
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 59,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S6_AArch64RegScaledEquiv (guardFn : ClifIntTy \u2192 ClifIntTy \u2192 Nat \u2192 Bool) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 66,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S7_SSAValueCheckedBijection (allocFn : Nat \u2192 Option Nat) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 74,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S8_LicmFuelNonAmplify (depthFn : Bool \u2192 Bool \u2192 Nat \u2192 Nat) : Prop :="
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "line": 82,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def S9_BulkMemSpectreContainment (guardFn : Nat \u2192 Nat \u2192 Nat \u2192 Nat \u00d7 Nat) : Prop :="
+    }
+  ],
+  "per_file": [
+    {
+      "file": "harness/src/lib.rs",
+      "language": "rust",
+      "stratum": "safe_host",
+      "code_loc": 196,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "harness/tests/bug_injection_witnesses.rs",
+      "language": "rust",
+      "stratum": "safe_host",
+      "code_loc": 218,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "harness/tests/golden_vectors_parity.rs",
+      "language": "rust",
+      "stratum": "safe_host",
+      "code_loc": 330,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "harness/tests/live_cranelift_audit.rs",
+      "language": "rust",
+      "stratum": "safe_host",
+      "code_loc": 119,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Challenge.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 240,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/EmitGoldenVectors.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 185,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/VerifyAxioms.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 93,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/WasmtimeCodeCert.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 12,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/All.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 3,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Framework.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 15,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H1/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H1/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H1/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H2/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H2/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H2/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H3/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H3/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H3/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H4/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H4/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H4/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H5/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 10,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H5/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H5/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H6/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H6/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Historical/H6/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M1/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 10,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M1/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 10,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M1/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 20,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M2/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M2/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M2/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 12,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M3/Disproof.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M3/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 10,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Mutants/M3/Witness.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Proofs/HistoricalDisproofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 22,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/BugInjection/Proofs/MutantDisproofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 15,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Proofs/AArch64AmodeProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 41,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Proofs/FuelSpectreProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 37,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Proofs/MachBufferProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 60,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Proofs/SSAEntityProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 49,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Proofs/SpillSlotProofs.lean",
+      "language": "lean",
+      "stratum": "disjoint_lean_proof",
+      "code_loc": 89,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Spec/AArch64AmodeModel.lean",
+      "language": "lean",
+      "stratum": "tier2_model",
+      "code_loc": 28,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": true
+    },
+    {
+      "file": "lean/Spec/FuelSpectreModel.lean",
+      "language": "lean",
+      "stratum": "tier2_model",
+      "code_loc": 19,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": true
+    },
+    {
+      "file": "lean/Spec/MachBufferModel.lean",
+      "language": "lean",
+      "stratum": "tier2_model",
+      "code_loc": 46,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": true
+    },
+    {
+      "file": "lean/Spec/SSAEntityModel.lean",
+      "language": "lean",
+      "stratum": "tier2_model",
+      "code_loc": 15,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": true
+    },
+    {
+      "file": "lean/Spec/SecuritySpec.lean",
+      "language": "lean",
+      "stratum": "tier1_security_spec",
+      "code_loc": 43,
+      "boundary_loc": 43,
+      "forbidden_loc": 0,
+      "tier1_spec_file": true,
+      "tier2_model_file": false
+    },
+    {
+      "file": "lean/Spec/SpillSlotModel.lean",
+      "language": "lean",
+      "stratum": "tier2_model",
+      "code_loc": 33,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": true
+    },
+    {
+      "file": "scripts/trust_audit.py",
+      "language": "python",
+      "stratum": "safe_host",
+      "code_loc": 716,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    },
+    {
+      "file": "tests/test_wasmtime_codecert.py",
+      "language": "python",
+      "stratum": "safe_host",
+      "code_loc": 235,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false,
+      "tier2_model_file": false
+    }
+  ]
+}

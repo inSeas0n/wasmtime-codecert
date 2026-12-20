@@ -1,0 +1,22 @@
+{
+  "bug_id": "H6",
+  "category": "Historical",
+  "title": "Bulk-memory bounds check omits select_spectre_guard enabling transient OOB memory access",
+  "upstream_ref": "GHSA-2w65-gj86-pqc2 (fix 6a523e52ec)",
+  "source_location": "crates/cranelift/src/func_environ.rs:4802-4813,5003-5006",
+  "spec_predicate": "S9_BulkMemSpectreContainment",
+  "disproof_theorem": "BugInjection.Historical.H6.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H6.nonvacuous",
+  "witness_token": "WITNESS_H6_BULKMEM_SPECTRE_BYPASS",
+  "rust_test": "test_witness_h6_bulkmem_spectre_bypass",
+  "witness": {
+    "idx": 1,
+    "len": 1,
+    "mem_bound": 1,
+    "transient_end": 2
+  },
+  "expected_behavior": "spectre_guard_len and translate_entity_bounds_check squash OOB addr and len via select_spectre_guard",
+  "mutant_behavior": "Omitting select_spectre_guard leaves (idx=1, len=1) unguarded on mispredicted trap path, reaching transient end 2 > mem_bound=1",
+  "patch": "patches/historical/h6_revert_6a523e52ec_bulkmem_spectre.diff",
+  "patch_sha256": "05a90abe95b9dd05a487e55c3334fbb27877a369492beb6381c885c58f68314a"
+}

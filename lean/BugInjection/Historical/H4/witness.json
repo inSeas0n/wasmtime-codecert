@@ -1,0 +1,21 @@
+{
+  "bug_id": "H4",
+  "category": "Historical",
+  "title": "Cranelift SSA Value bit-packing truncation aliases distinct values modulo 2^28",
+  "upstream_ref": "GHSA-897f-g5gm-fmxm / CVE-2026-115889 (Wasmtime v43 fix)",
+  "source_location": "cranelift/entity/src/lib.rs:123-126",
+  "spec_predicate": "S7_SSAValueCheckedBijection",
+  "disproof_theorem": "BugInjection.Historical.H4.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H4.nonvacuous",
+  "witness_token": "WITNESS_H4_SSA_VALUE_BITPACK_OVERFLOW",
+  "rust_test": "test_witness_h4_ssa_value_bitpack_overflow",
+  "witness": {
+    "v1": 0,
+    "v2": 268435456,
+    "aliased_handle": 0
+  },
+  "expected_behavior": "EntityRef::new checks index < u32::MAX with injective 32-bit storage",
+  "mutant_behavior": "28-bit truncation maps v2 = 2^28 silently to handle 0, aliasing v1 = 0",
+  "patch": "patches/historical/h4_revert_v43_ssa_value_bitpack.diff",
+  "patch_sha256": "c68558def5c45200ef1b1eac5694ec89893e92c7d8dbf731ffa62d765b5310e5"
+}

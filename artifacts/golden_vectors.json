@@ -1,0 +1,84 @@
+{
+  "schema_version": "wasmtime-codecert-golden-vectors-v1",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "upstream_commit": "150776ea0b44aca413f97aa259968c9c7da83649",
+  "pillar1_spillslots": [
+    {"spillslots": 0, "word_bytes": 8, "stackslots_size": 0, "stack_align": 16, "accepted": true, "encode24": 0, "total_stacksize": 0},
+    {"spillslots": 1, "word_bytes": 8, "stackslots_size": 0, "stack_align": 16, "accepted": true, "encode24": 1, "total_stacksize": 16},
+    {"spillslots": 16, "word_bytes": 8, "stackslots_size": 32, "stack_align": 16, "accepted": true, "encode24": 16, "total_stacksize": 160},
+    {"spillslots": 1024, "word_bytes": 8, "stackslots_size": 64, "stack_align": 16, "accepted": true, "encode24": 1024, "total_stacksize": 8256},
+    {"spillslots": 8388607, "word_bytes": 8, "stackslots_size": 0, "stack_align": 16, "accepted": true, "encode24": 8388607, "total_stacksize": 67108864},
+    {"spillslots": 8388608, "word_bytes": 8, "stackslots_size": 0, "stack_align": 16, "accepted": false, "encode24": 8388608, "total_stacksize": null},
+    {"spillslots": 16777215, "word_bytes": 8, "stackslots_size": 0, "stack_align": 16, "accepted": false, "encode24": 16777215, "total_stacksize": null},
+    {"spillslots": 16777216, "word_bytes": 8, "stackslots_size": 0, "stack_align": 16, "accepted": false, "encode24": 0, "total_stacksize": null}
+  ],
+  "pillar2_machbuffer": {
+    "x64_jmprel32": [
+    {"use_offset": 0, "label_offset": 0, "addend": 0, "in_range": true, "patched_i32": -4},
+    {"use_offset": 4, "label_offset": 100, "addend": 0, "in_range": true, "patched_i32": 92},
+    {"use_offset": 100, "label_offset": 4, "addend": 0, "in_range": true, "patched_i32": -100},
+    {"use_offset": 0, "label_offset": 2147483647, "addend": 0, "in_range": true, "patched_i32": 2147483643},
+    {"use_offset": 2147483644, "label_offset": 0, "addend": 0, "in_range": true, "patched_i32": -2147483648},
+    {"use_offset": 2147483645, "label_offset": 0, "addend": 0, "in_range": false, "patched_i32": null},
+    {"use_offset": 2147483648, "label_offset": 0, "addend": 0, "in_range": false, "patched_i32": null},
+    {"use_offset": 2, "label_offset": 0, "addend": -2147483643, "in_range": true, "patched_i32": null}
+    ],
+    "addend_checked": [
+    {"pc_rel": 0, "addend": 0, "patched_i32": 0},
+    {"pc_rel": -20, "addend": 0, "patched_i32": -20},
+    {"pc_rel": -20, "addend": -2147483628, "patched_i32": -2147483648},
+    {"pc_rel": -20, "addend": -2147483638, "patched_i32": null},
+    {"pc_rel": -2147483648, "addend": 0, "patched_i32": -2147483648},
+    {"pc_rel": -2147483648, "addend": -1, "patched_i32": null},
+    {"pc_rel": 2147483647, "addend": 1, "patched_i32": null}
+    ],
+    "cur_offset": [
+    {"data_len": 0, "cur_offset": 0},
+    {"data_len": 64, "cur_offset": 64},
+    {"data_len": 4294967295, "cur_offset": 4294967295},
+    {"data_len": 4294967296, "cur_offset": null}
+    ],
+    "veneer_order": [
+    {"code_len": 8, "veneers_len": 20, "const_len": 4, "veneer_end": 28, "const_start": 28, "const_end": 32, "total_len": 32},
+    {"code_len": 128, "veneers_len": 40, "const_len": 16, "veneer_end": 168, "const_start": 168, "const_end": 184, "total_len": 184},
+    {"code_len": 64, "veneers_len": 0, "const_len": 32, "veneer_end": 64, "const_start": 64, "const_end": 96, "total_len": 96}
+    ]
+  },
+  "pillar3_aarch64_amode": [
+    {"load_ty": "I8", "shift_ty": "I64", "shift_imm": 0, "base": 4096, "index": 7, "masked_imm": 0, "fold_allowed": true, "ir_addr": 4103, "hw_regscaled_addr": 4103},
+    {"load_ty": "I8", "shift_ty": "I64", "shift_imm": 56, "base": 4096, "index": 1, "masked_imm": 56, "fold_allowed": false, "ir_addr": 72057594037932032, "hw_regscaled_addr": 4097},
+    {"load_ty": "I16", "shift_ty": "I64", "shift_imm": 1, "base": 4096, "index": 5, "masked_imm": 1, "fold_allowed": true, "ir_addr": 4106, "hw_regscaled_addr": 4106},
+    {"load_ty": "I16", "shift_ty": "I64", "shift_imm": 17, "base": 4096, "index": 3, "masked_imm": 17, "fold_allowed": false, "ir_addr": 397312, "hw_regscaled_addr": 4102},
+    {"load_ty": "I32", "shift_ty": "I64", "shift_imm": 2, "base": 4096, "index": 9, "masked_imm": 2, "fold_allowed": true, "ir_addr": 4132, "hw_regscaled_addr": 4132},
+    {"load_ty": "I32", "shift_ty": "I64", "shift_imm": 34, "base": 4096, "index": 2, "masked_imm": 34, "fold_allowed": false, "ir_addr": 34359742464, "hw_regscaled_addr": 4104},
+    {"load_ty": "I64", "shift_ty": "I64", "shift_imm": 3, "base": 4096, "index": 11, "masked_imm": 3, "fold_allowed": true, "ir_addr": 4184, "hw_regscaled_addr": 4184},
+    {"load_ty": "I64", "shift_ty": "I32", "shift_imm": 35, "base": 4096, "index": 4, "masked_imm": 3, "fold_allowed": true, "ir_addr": 4128, "hw_regscaled_addr": 4128}
+  ],
+  "pillar4_ssa_entity": [
+    {"idx": 0, "entity_alloc": 0, "value_with_number": 0, "packed_raw": 0, "expanded": 0},
+    {"idx": 1, "entity_alloc": 1, "value_with_number": 1, "packed_raw": 1, "expanded": 1},
+    {"idx": 255, "entity_alloc": 255, "value_with_number": 255, "packed_raw": 255, "expanded": 255},
+    {"idx": 268435456, "entity_alloc": 268435456, "value_with_number": 268435456, "packed_raw": 268435456, "expanded": 268435456},
+    {"idx": 2147483646, "entity_alloc": 2147483646, "value_with_number": 2147483646, "packed_raw": 2147483646, "expanded": 2147483646},
+    {"idx": 2147483647, "entity_alloc": 2147483647, "value_with_number": null, "packed_raw": 2147483647, "expanded": 2147483647},
+    {"idx": 4294967294, "entity_alloc": 4294967294, "value_with_number": null, "packed_raw": 4294967294, "expanded": 4294967294},
+    {"idx": 4294967295, "entity_alloc": null, "value_with_number": null, "packed_raw": 4294967295, "expanded": null}
+  ],
+  "pillar5_fuel_spectre": {
+    "licm_fuel": [
+    {"enable_fuel": true, "is_cold": false, "loop_depth": 1, "work_cost": 10, "active_loop_depth": 0, "unbilled_work": 0},
+    {"enable_fuel": true, "is_cold": false, "loop_depth": 3, "work_cost": 25, "active_loop_depth": 0, "unbilled_work": 0},
+    {"enable_fuel": true, "is_cold": true, "loop_depth": 2, "work_cost": 5, "active_loop_depth": 0, "unbilled_work": 0},
+    {"enable_fuel": false, "is_cold": false, "loop_depth": 2, "work_cost": 10, "active_loop_depth": 2, "unbilled_work": 10},
+    {"enable_fuel": false, "is_cold": true, "loop_depth": 2, "work_cost": 10, "active_loop_depth": 0, "unbilled_work": 0}
+    ],
+    "bulkmem_spectre": [
+    {"idx": 0, "len": 16, "mem_bound": 64, "in_bounds": true, "guarded_idx": 0, "guarded_len": 16, "transient_end": 16},
+    {"idx": 48, "len": 16, "mem_bound": 64, "in_bounds": true, "guarded_idx": 48, "guarded_len": 16, "transient_end": 64},
+    {"idx": 49, "len": 16, "mem_bound": 64, "in_bounds": false, "guarded_idx": 0, "guarded_len": 0, "transient_end": 0},
+    {"idx": 1, "len": 1, "mem_bound": 1, "in_bounds": false, "guarded_idx": 0, "guarded_len": 0, "transient_end": 0},
+    {"idx": 100, "len": 0, "mem_bound": 64, "in_bounds": false, "guarded_idx": 0, "guarded_len": 0, "transient_end": 0},
+    {"idx": 64, "len": 0, "mem_bound": 64, "in_bounds": true, "guarded_idx": 64, "guarded_len": 0, "transient_end": 64}
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# WasmtimeCodeCert — Real-Code Formal Verification of bytecodealliance/wasmtime (Cranelift)
+> Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorry) verification & BugInjection suite for bytecodealliance/wasmtime@150776ea0b (53.0.0-dev; post-v51.0.2 baseline, cranelift-codegen + cranelift-entity).
+> Author: Jordan D. Endres (Independent Researcher, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI assistance: Gemini 4 Neon xHigh. Independent research; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Verified Metrics
+- Lean 4.37.0 (`lake_dir = "lean"`): 46 positive modules (104/104 Lake jobs, 46 audited public theorems, 0 sorry, 0 native_decide, 0 bv_decide, 0 grind, 0 Mathlib)
+- Challenge.lean: 37 curated theorems (26 positive soundness/BitVec-64 + 11 BugInjection disproofs); axioms <= {propext, Classical.choice, Quot.sound} (13 zero-axiom, 4 [propext], 20 standard)
+- Kernels passed: 5/5 (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- BugInjection & CVE-Reintro: 9/9 (H1-H6 Historical CVEs + M1-M3 Mutants), 9/9 PASS_BUG_CAUGHT in isolated TempDir (`live_repo_unchanged = true`)
+- Live defensive audit (`riscv64` `MachInstLabelUse`, `aarch64` `shift_masked_imm`, `machinst` `CodeOffset` casts): 0 exploitable defects confirmed (CLEAR FOR MANUAL PUBLIC RELEASE; 3 non-exploitable hardening notes documented)
+- Zero-unsafe Rust harness: 17/17 offline tests pass (`#![forbid(unsafe_code)]`, 57/57 Lean-emitted golden vectors verified across 5 pillars)
+- Disjoint 4-strata TCB (3,118 LOC, 52 files): Tier-1 43 LOC (1.3791% <= 5.00%; 0 unsafe Rust, 0 forbidden Lean; packet 2,314 B <= 8 KiB) + Tier-2 141 LOC (4.52%; combined 5.90%) + Disjoint Proofs 1,120 LOC (35.92%) + Safe Host 1,814 LOC (58.18%) = 100.00%
+- Neg controls & seeds: 10/10 `lean/neg/` fail (rc=1); 38 verified conference deposits (2/2 unverified rejected); 4 Harbor 1.3 R1-R4 compiler-sandbox seeds
+
+## Key Files
+- lean/Challenge.lean & lean/Spec/SecuritySpec.lean: Palomar restatement (S1-S9, 37 axiom pins) & Tier-1 specs (43 LOC)
+- lean/EmitGoldenVectors.lean: Executable Lean-to-Rust golden-vector JSON emitter (57 vectors)
+- docs/REPORT.md & docs/TRUSTED_BASE.md: Technical report & exact 4-strata TCB audit guide
+- scripts/trust_audit.py: 4-strata TCB scanner, isolated CVE-reintro gate & hard-negative tests

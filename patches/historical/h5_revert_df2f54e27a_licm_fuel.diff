@@ -1,0 +1,11 @@
+--- a/cranelift/codegen/src/egraph/elaborate.rs
++++ b/cranelift/codegen/src/egraph/elaborate.rs
+@@ -255,7 +255,7 @@
+         // Never hoist out of a cold block: that would move cold-path work into
+         // a (likely hotter) loop preheader. And never hoist at all when LICM
+         // is disabled.
+-        self.active_loop_depth = if !self.enable_licm || self.func.layout.is_cold(block) {
++        self.active_loop_depth = if self.func.layout.is_cold(block) {
+             0
+         } else {
+             self.find_active_loop_depth(block)

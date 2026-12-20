@@ -1,0 +1,23 @@
+{
+  "bug_id": "H3",
+  "category": "Historical",
+  "title": "AArch64 ISLE amode_no_more_iconst masks shift immediate by load type instead of ishl type",
+  "upstream_ref": "GHSA-jhxm-h53p-jm7w / CVE-2026-34971 (fix 32e92403cb)",
+  "source_location": "cranelift/codegen/src/isa/aarch64/inst.isle:4243-4248",
+  "spec_predicate": "S6_AArch64RegScaledEquiv",
+  "disproof_theorem": "BugInjection.Historical.H3.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H3.nonvacuous",
+  "witness_token": "WITNESS_H3_AARCH64_REGSCALED_SHIFT_TY",
+  "rust_test": "test_witness_h3_aarch64_regscaled_shift_ty",
+  "witness": {
+    "load_ty": "I8",
+    "shift_ty": "I64",
+    "n": 56,
+    "base": 0,
+    "y": 1
+  },
+  "expected_behavior": "shift_masked_imm(shift_ty=I64, 56) = 56 rejects RegScaled folding for load.i8",
+  "mutant_behavior": "shift_masked_imm(ty=I8, 56) = 0 folds ishl.i64(y, 56) into unshifted RegScaled, causing hwAddr=1 != irAddr=2^56",
+  "patch": "patches/historical/h3_revert_32e92403cb_aarch64_regscaled.diff",
+  "patch_sha256": "d66d0ee9da124f1da9b9dbb2e04d63d550e2b82840c1d3038fb346027fb94c33"
+}

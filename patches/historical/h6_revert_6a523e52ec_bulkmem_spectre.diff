@@ -1,0 +1,35 @@
+--- a/crates/cranelift/src/func_environ.rs
++++ b/crates/cranelift/src/func_environ.rs
+@@ -4800,15 +4800,11 @@
+     /// address with an arbitrary length still describes an arbitrary range of
+     /// memory, for example for a backwards `memmove` which starts at the end.
+     fn spectre_guard_len(
+-        builder: &mut FunctionBuilder<'_>,
+-        mut len: ir::Value,
+-        spectre_oob: &[Option<ir::Value>],
++        _builder: &mut FunctionBuilder<'_>,
++        len: ir::Value,
++        _spectre_oob: &[Option<ir::Value>],
+     ) -> ir::Value {
+-        for oob in spectre_oob.iter().copied().flatten() {
+-            let ty = builder.func.dfg.value_type(len);
+-            let zero = builder.ins().iconst(ty, 0);
+-            len = builder.ins().select_spectre_guard(oob, zero, len);
+-        }
++        // H6 injected revert of 6a523e52ec (GHSA-2w65-gj86-pqc2)
+         len
+     }
+ 
+@@ -4999,11 +4995,7 @@
+                 builder.ins().imul_imm_s(idx, i64::from(elem_size))
+             }
+         };
+-        let mut addr = builder.ins().iadd(base, byte_offset);
+-        if let Some(oob) = spectre_oob {
+-            let null = builder.ins().iconst(pointer_type, 0);
+-            addr = builder.ins().select_spectre_guard(oob, null, addr);
+-        }
++        let addr = builder.ins().iadd(base, byte_offset);
+         Ok(EntityBoundsCheck { addr, spectre_oob })
+     }
+ 

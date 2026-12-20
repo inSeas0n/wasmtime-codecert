@@ -1,0 +1,226 @@
+{
+  "schema_version": "wasmtime-codecert-citation-audit-v1",
+  "ok": true,
+  "verdict": "PASS_CITATIONS_VERIFIED",
+  "document": "docs/REPORT.md",
+  "parse_model": "gemini-4-neon-xhigh",
+  "compare_model": "gemini-4-neon-xhigh",
+  "claim_model": "gemini-4-neon-xhigh",
+  "total_references": 8,
+  "verified_count": 8,
+  "minor_inconsistency_count": 0,
+  "major_inconsistency_count": 0,
+  "fabricated_count": 0,
+  "unresolved_count": 0,
+  "needs_web_search": 0,
+  "fulltext_pdfs_checked": 7,
+  "total_claims_checked": 10,
+  "claim_verdicts": {
+    "SUPPORTED": 8,
+    "NO_FULLTEXT": 1,
+    "INCONCLUSIVE": 1
+  },
+  "contradicted_claims_count": 0,
+  "citations": [
+    {
+      "ref_id": "ref-1",
+      "title": "Bringing the Web up to Speed with WebAssembly",
+      "year": "2017",
+      "doi": "10.1145/3062341.3062363",
+      "arxiv_id": null,
+      "openalex_id": "W2625141509",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "openalex",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W2625141509"
+      ],
+      "claims": [
+        {
+          "claim": "WebAssembly runtimes rely on native code generation to enforce Software-Based Fault Isolation (SFI) over untrusted guest modules.",
+          "verdict": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-2",
+      "title": "Formal verification of a realistic compiler",
+      "year": "2009",
+      "doi": "10.1145/1538788.1538814",
+      "arxiv_id": null,
+      "openalex_id": "W2023035194",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "openalex",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W2023035194"
+      ],
+      "claims": [
+        {
+          "claim": "Verified compilation is addressed.",
+          "verdict": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-3",
+      "title": "Spectre Attacks: Exploiting Speculative Execution",
+      "year": "2019",
+      "doi": "10.1109/sp.2019.00002",
+      "arxiv_id": null,
+      "openalex_id": "W2781723315",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "arxiv",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W2781723315"
+      ],
+      "claims": [
+        {
+          "claim": "Speculative out-of-bounds memory reads can occur.",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "claim": "Speculative out-of-bounds memory writes can occur.",
+          "verdict": "INCONCLUSIVE"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-4",
+      "title": "\u0414\u043e\u0432\u0435\u0440\u044f\u0439, \u043d\u043e \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439: SFI safety for native-compiled Wasm",
+      "year": "2021",
+      "doi": "10.14722/ndss.2021.24078",
+      "arxiv_id": null,
+      "openalex_id": "W3138722985",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "openalex",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W3138722985"
+      ],
+      "claims": [
+        {
+          "claim": "WebAssembly runtimes rely on native code generation to enforce Software-Based Fault Isolation (SFI) over untrusted guest modules.",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "claim": "Software-Based Fault Isolation (SFI) binary verification for WebAssembly is addressed.",
+          "verdict": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-5",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "arxiv_id": null,
+      "openalex_id": "W3178506813",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "openalex",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W3178506813"
+      ],
+      "claims": [
+        {
+          "claim": "Lean 4",
+          "verdict": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-6",
+      "title": "WaVe: a verifiably secure WebAssembly sandboxing runtime",
+      "year": "2023",
+      "doi": "10.1109/sp46215.2023.10179357",
+      "arxiv_id": null,
+      "openalex_id": "W4385080305",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": null,
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W4385080305"
+      ],
+      "claims": [
+        {
+          "claim": "Software-Based Fault Isolation (SFI) binary verification for WebAssembly is addressed.",
+          "verdict": "NO_FULLTEXT"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-7",
+      "title": "Lightweight, Modular Verification for WebAssembly-to-Native Instruction Selection",
+      "year": "2024",
+      "doi": "10.1145/3617232.3624862",
+      "arxiv_id": null,
+      "openalex_id": "W4394871756",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "openalex",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W4394871756"
+      ],
+      "claims": [
+        {
+          "claim": "Modular ISLE lowering verification is addressed.",
+          "verdict": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "ref_id": "ref-8",
+      "title": "DeCompCert: A Verified Decompiler for CompCert-Generated AArch64",
+      "year": "2026",
+      "doi": "10.48550/arxiv.2611.18055",
+      "arxiv_id": "2611.18055",
+      "openalex_id": "W7233994973",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verification_status": "CORRECT",
+      "verified": true,
+      "fabricated": false,
+      "fulltext_source": "arxiv",
+      "discrepancies": [],
+      "source_urls": [
+        "https://openalex.org/W7233994973"
+      ],
+      "claims": [
+        {
+          "claim": "Verified AArch64 translation validation is addressed.",
+          "verdict": "SUPPORTED"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# Registry of Historical Wasmtime/Cranelift bugs (`lean/BugInjection/Historical/README.md`).
+# Modeled on `google-deepmind/code-verification` `BugInjection/*/bugs.toml`.
+
+[base]
+wasmtime_repo = "https://github.com/bytecodealliance/wasmtime"
+wasmtime_commit = "150776ea0b44aca413f97aa259968c9c7da83649"
+
+[[bug]]
+id = "H1"
+folder = "H1"
+title = "Callee::compute_frame_layout omits SpillSlot::MAX / 2 guard enabling 24-bit spillslot wraparound aliasing"
+upstream_ref = "GHSA-grwg-pjfq-cww7 / CVE-2026-147383 (fix 5463b7087e)"
+source_location = "cranelift/codegen/src/machinst/abi.rs:2379-2381"
+patch = "patches/historical/h1_revert_5463b7087e_spillslot_24bit.diff"
+patch_sha256 = "605d2de583d6f77e1b324ee5f0b50661444c5b6a744bea9e99b9786f5980b83d"
+witness_token = "WITNESS_H1_SPILLSLOT_24BIT_ALIAS"
+disproof_theorem = "BugInjection.Historical.H1.disproof"
+nonvacuity_theorem = "BugInjection.Historical.H1.nonvacuous"
+witness = "H1/witness.json"
+
+[[bug]]
+id = "H2"
+folder = "H2"
+title = "x64 LabelUse::JmpRel32 max_neg_range omits 4-byte PC-end offset causing i32 displacement wrap"
+upstream_ref = "GHSA-wpp4-fx5c-2pjv / CVE-2026-147386 (fix 5ecf29854a)"
+source_location = "cranelift/codegen/src/isa/x64/inst/mod.rs:1735,1750-1766"
+patch = "patches/historical/h2_revert_5ecf29854a_x64_jmprel32_neg.diff"
+patch_sha256 = "863e408b4163f8f1cf84a1daa17d14a3d03eb38d501786d24cf496b8a92f5555"
+witness_token = "WITNESS_H2_X64_JMPREL32_NEG_WRAP"
+disproof_theorem = "BugInjection.Historical.H2.disproof"
+nonvacuity_theorem = "BugInjection.Historical.H2.nonvacuous"
+witness = "H2/witness.json"
+
+[[bug]]
+id = "H3"
+folder = "H3"
+title = "AArch64 ISLE amode_no_more_iconst masks shift immediate by load type instead of ishl type"
+upstream_ref = "GHSA-jhxm-h53p-jm7w / CVE-2026-34971 (fix 32e92403cb)"
+source_location = "cranelift/codegen/src/isa/aarch64/inst.isle:4243-4248"
+patch = "patches/historical/h3_revert_32e92403cb_aarch64_regscaled.diff"
+patch_sha256 = "d66d0ee9da124f1da9b9dbb2e04d63d550e2b82840c1d3038fb346027fb94c33"
+witness_token = "WITNESS_H3_AARCH64_REGSCALED_SHIFT_TY"
+disproof_theorem = "BugInjection.Historical.H3.disproof"
+nonvacuity_theorem = "BugInjection.Historical.H3.nonvacuous"
+witness = "H3/witness.json"
+
+[[bug]]
+id = "H4"
+folder = "H4"
+title = "Cranelift SSA Value bit-packing truncation aliases distinct values modulo 2^28"
+upstream_ref = "GHSA-897f-g5gm-fmxm / CVE-2026-115889 (Wasmtime v43 fix)"
+source_location = "cranelift/entity/src/lib.rs:123-126"
+patch = "patches/historical/h4_revert_v43_ssa_value_bitpack.diff"
+patch_sha256 = "c68558def5c45200ef1b1eac5694ec89893e92c7d8dbf731ffa62d765b5310e5"
+witness_token = "WITNESS_H4_SSA_VALUE_BITPACK_OVERFLOW"
+disproof_theorem = "BugInjection.Historical.H4.disproof"
+nonvacuity_theorem = "BugInjection.Historical.H4.nonvacuous"
+witness = "H4/witness.json"
+
+[[bug]]
+id = "H5"
+folder = "H5"
+title = "egraph Elaborator::start_block ignores enable_licm=false allowing unbilled fuel amplification"
+upstream_ref = "GHSA-pv4f-cfmc-gph7 (fix df2f54e27a)"
+source_location = "cranelift/codegen/src/egraph/elaborate.rs:258"
+patch = "patches/historical/h5_revert_df2f54e27a_licm_fuel.diff"
+patch_sha256 = "5b9e7cde0e603944593d80049fb3bea273e5703ce8e86fd81583c9943b795c7e"
+witness_token = "WITNESS_H5_LICM_FUEL_AMPLIFICATION"
+disproof_theorem = "BugInjection.Historical.H5.disproof"
+nonvacuity_theorem = "BugInjection.Historical.H5.nonvacuous"
+witness = "H5/witness.json"
+
+[[bug]]
+id = "H6"
+folder = "H6"
+title = "Bulk-memory bounds check omits select_spectre_guard enabling transient OOB memory access"
+upstream_ref = "GHSA-2w65-gj86-pqc2 (fix 6a523e52ec)"
+source_location = "crates/cranelift/src/func_environ.rs:4802-4813,5003-5006"
+patch = "patches/historical/h6_revert_6a523e52ec_bulkmem_spectre.diff"
+patch_sha256 = "05a90abe95b9dd05a487e55c3334fbb27877a369492beb6381c885c58f68314a"
+witness_token = "WITNESS_H6_BULKMEM_SPECTRE_BYPASS"
+disproof_theorem = "BugInjection.Historical.H6.disproof"
+nonvacuity_theorem = "BugInjection.Historical.H6.nonvacuous"
+witness = "H6/witness.json"

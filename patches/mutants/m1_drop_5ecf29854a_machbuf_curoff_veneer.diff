@@ -1,0 +1,23 @@
+--- a/cranelift/codegen/src/machinst/buffer.rs
++++ b/cranelift/codegen/src/machinst/buffer.rs
+@@ -592,7 +592,7 @@
+ 
+     /// Current offset from start of buffer.
+     pub fn cur_offset(&self) -> CodeOffset {
+-        CodeOffset::try_from(self.data.len()).expect("code offset exceeds 4 GiB")
++        self.data.len() as CodeOffset
+     }
+ 
+     /// Add a byte.
+@@ -2577,9 +2577,8 @@
+         }
+     }
+ 
+-    fn emit_pending_veneers(&mut self, ctrl_plane: &mut ControlPlane) {
+-        self.buf
+-            .emit_island_maybe_forced(self.force_veneers, 0, ctrl_plane);
++    fn emit_pending_veneers(&mut self, _ctrl_plane: &mut ControlPlane) {
++        // M1 injected mutant: skip flushing pending veneers before constants
+     }
+ 
+     fn force_veneers(&mut self) {

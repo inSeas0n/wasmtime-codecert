@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use WasmtimeCodeCert or its BugInjection disproof suite, please cite it as below."
+title: "WasmtimeCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for bytecodealliance/wasmtime (Cranelift)"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: "MIT"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "Wasmtime"
+  - "Cranelift"
+  - "WebAssembly"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "compiler sandbox"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of bytecodealliance/wasmtime
+  Cranelift sandbox core (main@150776ea0b44aca413f97aa259968c9c7da83649, 53.0.0-dev post-v51.0.2
+  security baseline; cranelift-codegen + cranelift-entity) featuring 46 audited public theorems
+  (37 curated headline theorems in lean/Challenge.lean: 26 positive soundness/BitVec-64 theorems +
+  11 BugInjection disproofs across 6 Historical CVEs H1-H6 and 3 Mutants M1-M3), 10 failing
+  kernel-refutation negative controls, an executable Lean-to-Rust golden-vector differential bridge
+  (57/57 vectors verified offline via #![forbid(unsafe_code)] cargo test), isolated 9/9 TempDir
+  CVE-reintroduction verification, a 1.3791% Tier-1 human-audit trust boundary (43 / 3,118 LOC;
+  combined Tier-1 + 141 LOC Tier-2 manual model = 5.9012%), a defensive live audit of riscv64
+  MachInstLabelUse, aarch64 ISLE shift_masked_imm rules, and machinst CodeOffset casts (0
+  exploitable defects), and 5/5-kernel Palomar paranoid replay. Independent research by Jordan D.
+  Endres with AI assistance from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored by,
+  or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+  Portfolio.

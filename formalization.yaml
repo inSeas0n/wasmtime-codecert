@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "WasmtimeCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for bytecodealliance/wasmtime (Cranelift)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide, 0 bv_decide, 0 grind)
+    real-code formal verification of the deployed Rust Cranelift compiler sandbox core in
+    `bytecodealliance/wasmtime` (pinned read-only at `main@150776ea0b44aca413f97aa259968c9c7da83649`,
+    `53.0.0-dev` post-`v51.0.2` security baseline, Apache-2.0 WITH LLVM-exception). Formalizes all
+    5 core Cranelift sandbox-isolation pillars (SpillSlot 24-bit packing & RA2 cyclic-move
+    half-space disjointness, MachBuffer multi-ISA label ranges / addend-inclusive i32 checks /
+    4 GiB cur_offset & veneer-before-rodata ordering, AArch64 ISLE `RegScaled` `shift_masked_imm`
+    BitVec-64 address equivalence, SSA `Value` checked u32 entity bijection & `PackedOption`
+    non-collision, and fuel-gated LICM non-amplification plus bulk-memory Spectre
+    `select_spectre_guard` transient containment) across 46 positive Pure-Init Lean modules under
+    `lean/` (46 audited public theorems in `lean/VerifyAxioms.lean`, 37 curated headline theorems
+    restated and axiom-pinned in `lean/Challenge.lean`), paired with an executable Lean-to-Rust
+    golden-vector differential bridge (`EmitGoldenVectors.lean` -> 57/57 vectors verified against
+    live `cranelift-codegen` + `cranelift-entity` by `#![forbid(unsafe_code)]` offline `cargo test`,
+    17/17 tests pass), 10 failing kernel-refutation negative controls (`lean/neg/`), 9/9
+    `BugInjection/` machine-checked disproofs (6 Historical CVEs H1-H6 + 3 Mutants M1-M3, 9/9
+    `PASS_BUG_CAUGHT` in isolated `TemporaryDirectory()` runs), a 1.3791% Tier-1 human-audit trust
+    boundary (43 / 3,118 LOC; combined Tier-1 + 141 LOC Tier-2 manual model = 5.9012%), and a
+    defensive live audit of `riscv64` `MachInstLabelUse`, remaining `aarch64` `shift_masked_imm`
+    rules, and `machinst` `CodeOffset` casts confirming 0 unpatched exploitable defects.
+    Independently replayed across 5 Lean 4 kernels (`lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N20"
+    - "68M15"
+
+sources:
+  - title: "bytecodealliance/wasmtime: A fast and secure runtime for WebAssembly — Cranelift sandbox core (commit 150776ea0b44aca413f97aa259968c9c7da83649, v51.0.2 baseline)"
+    authors:
+      - "Wasmtime and Cranelift Contributors"
+    id: "https://github.com/bytecodealliance/wasmtime/tree/150776ea0b44aca413f97aa259968c9c7da83649"
+    type: "software"
+    location: "cranelift/codegen/src/{machinst/abi.rs,machinst/buffer.rs,isa/x64/inst/mod.rs,isa/aarch64/inst/mod.rs,isa/aarch64/inst.isle,isa/riscv64/inst/mod.rs,ir/entities.rs,egraph/elaborate.rs}, cranelift/entity/src/{lib.rs,packed_option.rs}, crates/cranelift/src/func_environ.rs"
+    relationship: "formalizes"
+    license: "Apache-2.0 WITH LLVM-exception"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream Rust Cranelift compiler sandbox core. All 9 deployed security invariants S1-S9 hold on 150776ea0b; live defensive audit found 0 unpatched exploitable defects."
+  - title: "Lightweight, Modular Verification for WebAssembly-to-Native Instruction Selection"
+    authors:
+      - "Alexa VanHattum"
+      - "Monica Pardeshi"
+      - "Chris Fallin"
+      - "Adrian Sampson"
+      - "Fraser Brown"
+    id: "https://doi.org/10.1145/3617232.3624862"
+    type: "paper"
+    location: "ASPLOS 2024 (Cranelift ISLE lowering verification)"
+    relationship: "other"
+    author_endorsement: "none"
+  - title: "DeCompCert: A Verified Decompiler for CompCert-Generated AArch64"
+    authors:
+      - "Swarn Priya"
+      - "Basavesh Ammanaghatta Shivakumar"
+      - "Thomas Gilray"
+      - "Kristopher Micinski"
+    id: "https://arxiv.org/abs/2611.18055"
+    type: "paper"
+    location: "arXiv:2611.18055 (verified AArch64 semantic translation validation)"
+    relationship: "other"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Architectural and methodological reference for the `BugInjection/` (`Historical/` +
+      `Mutants/` + `Witness.lean` + `NonVacuity.lean` + `Disproof.lean` + `bugs.toml`) and
+      `comparator/` non-vacuity verification pattern. Independent work; not affiliated with
+      Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import `Challenge.lean`,
+      `formalization.yaml` (v0.4), and `comparator.json` convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        10/10 failing negative controls, executable Lean-to-Rust golden-vector parity (57 vectors),
+        9/9 `BugInjection/` machine-checked disproofs, isolated TempDir Rust CVE-reintroduction
+        harness (`harness/` + `rc trust-audit cve-reintro` + `scripts/trust_audit.py`), and
+        `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Rust cargo verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4
+    Neon xHigh; all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, Rust parity
+    checks, and 5-kernel replays (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`,
+    `con-leche`, `con-ron`) were independently machine-checked. Independent research by Jordan D.
+    Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC,
+    Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 46 positive Pure-Init Lean 4.37.0 modules under `lean/` (`Spec/`, `Proofs/`,
+    `BugInjection/`, `WasmtimeCodeCert.lean`, `Challenge.lean`, `VerifyAxioms.lean`,
+    `EmitGoldenVectors.lean`; 104/104 Lake jobs, 0 `sorry`, 0 Mathlib), 10 failing negative
+    controls (`lean/neg/`), 9 historical/mutant unified Rust/ISLE diffs (`patches/`), and a
+    `#![forbid(unsafe_code)]` Rust harness (`harness/`). `lean/Challenge.lean` restates and
+    axiom-pins all 37 curated headline theorems (26 positive soundness/BitVec-64/audit + 11
+    `BugInjection/` disproofs; 13 zero-axiom, 4 `[propext]`, 20 `[propext, Classical.choice,
+    Quot.sound]`; 0 `sorryAx`, 0 `native_decide`, 0 `bv_decide`, 0 `grind`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && cd .. && agy-verify publish-audit --repos wasmtime-codecert --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "WasmtimeCodeCert.Proofs.spillslots_24bit_injective"
+      file: "lean/Proofs/SpillSlotProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.spillslots_halfspace_disjoint"
+      file: "lean/Proofs/SpillSlotProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.spillslots_exact_boundary_8388607"
+      file: "lean/Proofs/SpillSlotProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.computeTotalStackSize_sound"
+      file: "lean/Proofs/SpillSlotProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.x64_jmprel32_range_sound"
+      file: "lean/Proofs/MachBufferProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.x64_jmprel32_exact_neg_cliff"
+      file: "lean/Proofs/MachBufferProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.addend_inclusive_i32_sound"
+      file: "lean/Proofs/MachBufferProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.machbuf_curoff_and_veneer_sound"
+      file: "lean/Proofs/MachBufferProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.riscv64_pcrel32_imm_bounds_sound"
+      file: "lean/Proofs/MachBufferProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.aarch64_regscaled_addr_equiv"
+      file: "lean/Proofs/AArch64AmodeProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.aarch64_load_i8_ishl_i64_56_rejected"
+      file: "lean/Proofs/AArch64AmodeProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.ssa_value_checked_bijection"
+      file: "lean/Proofs/SSAEntityProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.ssa_packed_option_roundtrip"
+      file: "lean/Proofs/SSAEntityProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.licm_fuel_non_amplify"
+      file: "lean/Proofs/FuelSpectreProofs.lean"
+      sorry_count: 0
+    - declaration: "WasmtimeCodeCert.Proofs.bulkmem_spectre_containment"
+      file: "lean/Proofs/FuelSpectreProofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H1.disproof"
+      file: "lean/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H2.disproof"
+      file: "lean/BugInjection/Historical/H2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H3.disproof"
+      file: "lean/BugInjection/Historical/H3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H4.disproof"
+      file: "lean/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H5.disproof"
+      file: "lean/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H6.disproof"
+      file: "lean/BugInjection/Historical/H6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.M1.disproof"
+      file: "lean/BugInjection/Mutants/M1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.M2.disproof"
+      file: "lean/BugInjection/Mutants/M2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.M3.disproof"
+      file: "lean/BugInjection/Mutants/M3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Proofs.all_historical_disproofs"
+      file: "lean/BugInjection/Proofs/HistoricalDisproofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Proofs.all_mutant_disproofs"
+      file: "lean/BugInjection/Proofs/MutantDisproofs.lean"
+      sorry_count: 0

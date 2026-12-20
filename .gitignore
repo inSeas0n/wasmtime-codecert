@@ -1,0 +1,14 @@
+/third_party/
+/.licenses/
+lean/.lake/
+harness/target/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.olean
+*.ilean
+*.trace
+*.log

@@ -1,0 +1,23 @@
+{
+  "bug_id": "H5",
+  "category": "Historical",
+  "title": "egraph Elaborator::start_block ignores enable_licm=false allowing unbilled fuel amplification",
+  "upstream_ref": "GHSA-pv4f-cfmc-gph7 (fix df2f54e27a)",
+  "source_location": "cranelift/codegen/src/egraph/elaborate.rs:258",
+  "spec_predicate": "S8_LicmFuelNonAmplify",
+  "disproof_theorem": "BugInjection.Historical.H5.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H5.nonvacuous",
+  "witness_token": "WITNESS_H5_LICM_FUEL_AMPLIFICATION",
+  "rust_test": "test_witness_h5_licm_fuel_amplification",
+  "witness": {
+    "enable_fuel": true,
+    "is_cold": false,
+    "loop_depth": 1,
+    "cond_runs": 0,
+    "work_cost": 1
+  },
+  "expected_behavior": "enable_licm=false forces active_loop_depth=0 so loop-invariant ops are not hoisted above fuel checks",
+  "mutant_behavior": "Dropping !self.enable_licm keeps active_loop_depth=1, hoisting unbilled work into the preheader",
+  "patch": "patches/historical/h5_revert_df2f54e27a_licm_fuel.diff",
+  "patch_sha256": "5b9e7cde0e603944593d80049fb3bea273e5703ce8e86fd81583c9943b795c7e"
+}

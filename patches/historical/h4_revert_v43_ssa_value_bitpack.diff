@@ -1,0 +1,13 @@
+--- a/cranelift/entity/src/lib.rs
++++ b/cranelift/entity/src/lib.rs
+@@ -121,8 +121,8 @@
+         impl $crate::EntityRef for $entity {
+             #[inline]
+             fn new(index: usize) -> Self {
+-                debug_assert!(index < (u32::MAX as usize));
+-                $entity(index as u32)
++                // H4 injected pre-v43 28-bit truncation (GHSA-897f-g5gm-fmxm)
++                $entity((index & 0x0fff_ffff) as u32)
+             }
+ 
+             #[inline]

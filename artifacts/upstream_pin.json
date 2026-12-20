@@ -1,0 +1,95 @@
+{
+  "schema_version": "wasmtime-codecert-upstream-pin-v1",
+  "upstream_repo": "https://github.com/bytecodealliance/wasmtime",
+  "upstream_release_baseline": "v51.0.2",
+  "upstream_workspace_version": "53.0.0-dev",
+  "upstream_commit": "150776ea0b44aca413f97aa259968c9c7da83649",
+  "upstream_license": "Apache-2.0 WITH LLVM-exception",
+  "local_clone_path": "third_party/wasmtime",
+  "pinned_files": {
+    "Cargo.toml": {
+      "bytes": 29303,
+      "sha256": "0715c0c68fd692383d0eec9d7a113a08b4f8ab60418f7d1d0747a044581216b0"
+    },
+    "LICENSE": {
+      "bytes": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "cranelift/codegen/Cargo.toml": {
+      "bytes": 5235,
+      "sha256": "f7774192e10d10663944e04dad6d5720786d7912bdc01459f4f5244c52de784e"
+    },
+    "cranelift/entity/Cargo.toml": {
+      "bytes": 801,
+      "sha256": "f5b1598d929fddf1da6ac4508357e676549e96b5328ca3de6969131d6cbee86b"
+    },
+    "cranelift/entity/src/lib.rs": {
+      "bytes": 13102,
+      "sha256": "01dca2deff33e72474e6174c9325aad0b7d121bc4d18f9d3d90d04ba904c0310"
+    },
+    "cranelift/entity/src/packed_option.rs": {
+      "bytes": 5106,
+      "sha256": "ac190d67bcfc7d64c95344ed63c89d545c8dbd9cf710c5d44aef0adcc5730394"
+    },
+    "cranelift/codegen/src/machinst/abi.rs": {
+      "bytes": 115751,
+      "sha256": "8b2916ea06cc9fe055f97f22eb8a6713d61bdbb94cd10f38885b1352461873bf"
+    },
+    "cranelift/codegen/src/machinst/buffer.rs": {
+      "bytes": 131243,
+      "sha256": "d0f87e66a601f83a6cf893f1b09f164b98b011a048825331a5ab9c9e19585dd2"
+    },
+    "cranelift/codegen/src/isa/x64/inst/mod.rs": {
+      "bytes": 67075,
+      "sha256": "d94ebb0c678ecb1dfe36ca8cd745ec020b8b1028bccd16e425102b55e0e52e5c"
+    },
+    "cranelift/codegen/src/isa/aarch64/inst/mod.rs": {
+      "bytes": 142737,
+      "sha256": "f0a88000351fa516a7e72027a0b1f52d18bfd8a54ef94e4e5a8587fb20bd5a23"
+    },
+    "cranelift/codegen/src/isa/aarch64/inst.isle": {
+      "bytes": 224744,
+      "sha256": "0831d3e34b3f4be09a426c2615475592884aac2985dc6e1d0de9099d4161c8ce"
+    },
+    "cranelift/codegen/src/isa/aarch64/lower/isle.rs": {
+      "bytes": 32311,
+      "sha256": "a53d5311c7daab7f93af8d08bb113df0431982acbe7abf9c06df76830f57ad41"
+    },
+    "cranelift/codegen/src/isa/s390x/inst/mod.rs": {
+      "bytes": 157301,
+      "sha256": "caa20c5048fa76dd0be7cd0a707e1a2907d7f70cf541df1b58c842a1508854db"
+    },
+    "cranelift/codegen/src/isa/pulley_shared/inst/mod.rs": {
+      "bytes": 29792,
+      "sha256": "5f8b24dc1c9c60c87f6f43cd06775b06b5cd50003168ce19dbe92debfcf1d05a"
+    },
+    "cranelift/codegen/src/isa/riscv64/inst/mod.rs": {
+      "bytes": 68354,
+      "sha256": "78e07b168d2bdac0993a2ba65d1b159fa8fc2443a8416245d0096a781834fda4"
+    },
+    "cranelift/codegen/src/isa/riscv64/inst/imms.rs": {
+      "bytes": 8844,
+      "sha256": "8b65411bbe6c259b226d4ea21af5c77599a3c77a6b3ccf0332966e6a1cdf59b2"
+    },
+    "cranelift/codegen/src/ir/entities.rs": {
+      "bytes": 20247,
+      "sha256": "fcd8e9dc3f1eeae94c2494e1d9f1445910695a03d6d11a5a2d6a91a0f8b7893d"
+    },
+    "cranelift/codegen/src/egraph/elaborate.rs": {
+      "bytes": 43159,
+      "sha256": "c2f4681af0869fff91fd5addd70203e97e23185ea69606043b4a9cb1d4a5ed03"
+    },
+    "crates/cranelift/src/builder.rs": {
+      "bytes": 6199,
+      "sha256": "8ee5afadb002ed00dce719f3b317d4e65cc8dc4a123c7e3b6f27b2cacf84466c"
+    },
+    "crates/cranelift/src/func_environ.rs": {
+      "bytes": 291726,
+      "sha256": "5789d41c5f3440a2fb55b4a1b5a7b6c727307ffd341890d5b0847be6eba98bd5"
+    },
+    "crates/cranelift/src/obj.rs": {
+      "bytes": 30455,
+      "sha256": "0ff45a0fe37e0fecf18ebe43c38be3c3f5edb849fef6211bcca2d1a82a573544"
+    }
+  }
+}

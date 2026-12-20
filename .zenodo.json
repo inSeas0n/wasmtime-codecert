@@ -1,0 +1,38 @@
+{
+  "title": "WasmtimeCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for bytecodealliance/wasmtime (Cranelift)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of the deployed Rust Cranelift compiler sandbox core in <code>bytecodealliance/wasmtime</code> (pinned read-only at <code>main@150776ea0b44aca413f97aa259968c9c7da83649</code>, <code>53.0.0-dev</code> post-<code>v51.0.2</code> security baseline; <code>cranelift-codegen</code> + <code>cranelift-entity</code>). Formalizes all 5 core Cranelift sandbox-isolation pillars (SpillSlot 24-bit packing &amp; RA2 cyclic-move half-space disjointness, MachBuffer multi-ISA label ranges / addend-inclusive i32 checks / 4 GiB cur_offset &amp; veneer-before-rodata ordering, AArch64 ISLE <code>RegScaled</code> <code>shift_masked_imm</code> BitVec-64 address equivalence, SSA <code>Value</code> checked u32 entity bijection &amp; <code>PackedOption</code> non-collision, and fuel-gated LICM non-amplification plus bulk-memory Spectre <code>select_spectre_guard</code> transient containment) across 46 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (46 audited public theorems; 37 curated headline theorems restated and axiom-pinned in <code>lean/Challenge.lean</code>), paired with an executable Lean-to-Rust golden-vector differential bridge (57/57 vectors verified offline by a <code>#![forbid(unsafe_code)]</code> Rust harness, 17/17 tests pass), 10 failing kernel-refutation negative controls, 9/9 <code>BugInjection/</code> machine-checked disproofs (6 Historical CVEs <code>H1</code>–<code>H6</code> + 3 Mutants <code>M1</code>–<code>M3</code>, 9/9 <code>PASS_BUG_CAUGHT</code> in isolated <code>TemporaryDirectory()</code> runs), a 1.3791% Tier-1 human-audit trust boundary (43 / 3,118 LOC; combined Tier-1 + 141 LOC Tier-2 manual model = 5.9012%; disjoint 4-strata sum 43 + 141 + 1,120 + 1,814 = 3,118 LOC), and a defensive live audit finding 0 unpatched exploitable defects. All 37 curated theorems pass 5/5 independent Lean 4 kernels (<code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>) with axioms strictly within <code>{propext, Classical.choice, Quot.sound}</code>.</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all formal proofs, disproofs, and Rust checks were independently machine-verified. Not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Licensed MIT.</p>",
+  "keywords": [
+    "Wasmtime",
+    "Cranelift",
+    "WebAssembly",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "compiler sandbox",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/bytecodealliance/wasmtime",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

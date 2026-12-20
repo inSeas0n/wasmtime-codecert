@@ -1,0 +1,163 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 9,
+  "passed_cases": 9,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 84.733,
+      "matched_tokens": [
+        "WITNESS_H1_SPILLSLOT_24BIT_ALIAS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H1_SPILLSLOT_24BIT_ALIAS']",
+      "stdout_tail": "ay a backtrace\n\nthread 'test_witness_h1_spillslot_24bit_alias' (37424) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_H1_SPILLSLOT_24BIT_ALIAS: missing SpillSlot::MAX overflow guard in Callee::compute_frame_layout (GHSA-grwg-pjfq-cww7)\n\n\nfailures:\n    test_witness_h1_spillslot_24bit_alias\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ll17\\case_0\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 16s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 76.959,
+      "matched_tokens": [
+        "WITNESS_H2_X64_JMPREL32_NEG_WRAP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H2_X64_JMPREL32_NEG_WRAP']",
+      "stdout_tail": "to display a backtrace\n\nthread 'test_witness_h2_x64_jmprel32_neg_wrap' (31152) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_H2_X64_JMPREL32_NEG_WRAP: x64 JmpRel32 silently wrapped i32 displacement below i32::MIN (GHSA-wpp4-fx5c-2pjv)\n\n\nfailures:\n    test_witness_h2_x64_jmprel32_neg_wrap\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ll17\\case_1\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 07s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H3",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 84.428,
+      "matched_tokens": [
+        "WITNESS_H3_AARCH64_REGSCALED_SHIFT_TY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H3_AARCH64_REGSCALED_SHIFT_TY']",
+      "stdout_tail": "_regscaled_shift_ty' (28568) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_H3_AARCH64_REGSCALED_SHIFT_TY: AArch64 folded ishl.i64(_, 56) into unshifted load.i8 RegScaled (CVE-2026-34971); words=[\n    0x38617800,\n    0xd65f03c0,\n]\n\n\nfailures:\n    test_witness_h3_aarch64_regscaled_shift_ty\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.01s",
+      "stderr_tail": "ll17\\case_2\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 15s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 82.809,
+      "matched_tokens": [
+        "WITNESS_H4_SSA_VALUE_BITPACK_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H4_SSA_VALUE_BITPACK_OVERFLOW']",
+      "stdout_tail": "pack_overflow' (47520) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_H4_SSA_VALUE_BITPACK_OVERFLOW: assertion `left != right` failed: SSA Value bit-packing aliased Value(2^28) onto Value(0) (CVE-2026-115889)\n  left: v0\n right: v0\n\n\nfailures:\n    test_witness_h4_ssa_value_bitpack_overflow\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ll17\\case_3\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 13s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 83.219,
+      "matched_tokens": [
+        "WITNESS_H5_LICM_FUEL_AMPLIFICATION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H5_LICM_FUEL_AMPLIFICATION']",
+      "stdout_tail": "ction_witnesses.rs:33:9:\nWITNESS_H5_LICM_FUEL_AMPLIFICATION: assertion `left == right` failed: LICM hoisted conditional pure op into preheader entry=block0 despite enable_licm=false (GHSA-pv4f-cfmc-gph7)\n  left: Some(block0)\n right: Some(block2)\n\n\nfailures:\n    test_witness_h5_licm_fuel_amplification\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.01s",
+      "stderr_tail": "ll17\\case_4\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 13s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H6",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 89.596,
+      "matched_tokens": [
+        "WITNESS_H6_BULKMEM_SPECTRE_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H6_BULKMEM_SPECTRE_BYPASS']",
+      "stdout_tail": "ay a backtrace\n\nthread 'test_witness_h6_bulkmem_spectre_bypass' (21208) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_H6_BULKMEM_SPECTRE_BYPASS: spectre_guard_len omits select_spectre_guard on bulk-memory length (GHSA-2w65-gj86-pqc2)\n\n\nfailures:\n    test_witness_h6_bulkmem_spectre_bypass\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.04s",
+      "stderr_tail": "ll17\\case_5\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 19s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 82.419,
+      "matched_tokens": [
+        "WITNESS_M1_MACHBUF_CUROFF_VENEER_ORDER"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M1_MACHBUF_CUROFF_VENEER_ORDER']",
+      "stdout_tail": " variable to display a backtrace\n\nthread 'test_witness_m1_machbuf_curoff_veneer_order' (46816) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_M1_MACHBUF_CUROFF_VENEER_ORDER: range start index 24 out of range for slice of length 8\n\n\nfailures:\n    test_witness_m1_machbuf_curoff_veneer_order\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ll17\\case_6\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 12s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 83.28,
+      "matched_tokens": [
+        "WITNESS_M2_ADDEND_WRAPPING_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M2_ADDEND_WRAPPING_OVERFLOW']",
+      "stdout_tail": " to display a backtrace\n\nthread 'test_witness_m2_addend_wrapping_overflow' (47808) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_M2_ADDEND_WRAPPING_OVERFLOW: AArch64 LabelUse::PCRel32 silently wrapped pc_rel + addend below i32::MIN\n\n\nfailures:\n    test_witness_m2_addend_wrapping_overflow\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ll17\\case_7\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 14s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M3",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 67.14,
+      "matched_tokens": [
+        "WITNESS_M3_SPILLSLOT_HALFSPACE_COLLISION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M3_SPILLSLOT_HALFSPACE_COLLISION']",
+      "stdout_tail": "ss_m3_spillslot_halfspace_collision' (32276) panicked at tests\\bug_injection_witnesses.rs:33:9:\nWITNESS_M3_SPILLSLOT_HALFSPACE_COLLISION: Callee::compute_frame_layout weakened SpillSlot::MAX / 2 cap, allowing RA2 cyclic-move temp collision\n\n\nfailures:\n    test_witness_m3_spillslot_halfspace_collision\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ll17\\case_8\\wasmtime-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 57.37s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    }
+  ],
+  "generated_utc": "2026-12-20T10:15:18Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

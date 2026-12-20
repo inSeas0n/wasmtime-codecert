@@ -1,0 +1,23 @@
+{
+  "bug_id": "M1",
+  "category": "Mutants",
+  "title": "MachBuffer drops 4 GiB cur_offset check and skips emit_pending_veneers before constants",
+  "upstream_ref": "5ecf29854a + #15614 (a634bd2ce0) security mutant",
+  "source_location": "cranelift/codegen/src/machinst/buffer.rs:595,2580-2583",
+  "spec_predicate": "S5_MachBufCurOffAndVeneerSound",
+  "disproof_theorem": "BugInjection.Mutants.M1.disproof",
+  "nonvacuity_theorem": "BugInjection.Mutants.M1.nonvacuous",
+  "witness_token": "WITNESS_M1_MACHBUF_CUROFF_VENEER_ORDER",
+  "rust_test": "test_witness_m1_machbuf_curoff_veneer_order",
+  "witness": {
+    "data_len": 4294967296,
+    "trunc32": 0,
+    "code_len": 4,
+    "veneers_len": 20,
+    "const_len": 8
+  },
+  "expected_behavior": "cur_offset uses CodeOffset::try_from and emit_pending_veneers places veneers strictly before constants",
+  "mutant_behavior": "data_len = 2^32 silently truncates to 0 and lazy finish places veneers after constants (veneerEnd > constStart)",
+  "patch": "patches/mutants/m1_drop_5ecf29854a_machbuf_curoff_veneer.diff",
+  "patch_sha256": "6c8e389a2fbc7fd5fd895468cf92a3278edcc64861651e49fb7fd74da756b917"
+}

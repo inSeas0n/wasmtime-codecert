@@ -1,0 +1,21 @@
+{
+  "bug_id": "M3",
+  "category": "Mutants",
+  "title": "Callee::compute_frame_layout raises cap from SpillSlot::MAX / 2 to SpillSlot::MAX colliding with RA2 temps",
+  "upstream_ref": "5463b7087e (RA2 half-space cyclic-move reserve mutant)",
+  "source_location": "cranelift/codegen/src/machinst/abi.rs:2379",
+  "spec_predicate": "S2_SpillSlotHalfSpaceDisjoint",
+  "disproof_theorem": "BugInjection.Mutants.M3.disproof",
+  "nonvacuity_theorem": "BugInjection.Mutants.M3.nonvacuous",
+  "witness_token": "WITNESS_M3_SPILLSLOT_HALFSPACE_COLLISION",
+  "rust_test": "test_witness_m3_spillslot_halfspace_collision",
+  "witness": {
+    "spillslots": 8388609,
+    "live_slot": 8388608,
+    "ra2_temp_slot": 8388608
+  },
+  "expected_behavior": "compute_frame_layout enforces spillslots <= SpillSlot::MAX / 2 (8,388,607) preserving RA2 temp space",
+  "mutant_behavior": "Raising cap to SpillSlot::MAX accepts 8,388,609 live slots, colliding live slot 8,388,608 with RA2 cyclic-move temp 8,388,608",
+  "patch": "patches/mutants/m3_raise_5463b7087e_spillslot_halfspace.diff",
+  "patch_sha256": "a36d76157135b6aeb058730110ed17284e4569b0c3093c7ce196d94d68d4a2cd"
+}

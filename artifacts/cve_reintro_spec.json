@@ -1,0 +1,179 @@
+{
+  "schema_version": "wasmtime-codecert-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/bytecodealliance/wasmtime",
+  "upstream_commit": "150776ea0b44aca413f97aa259968c9c7da83649",
+  "patch_cwd": "third_party/wasmtime",
+  "verifier_cwd": "harness",
+  "copy_ignore": [
+    ".agents",
+    ".claude",
+    ".github",
+    ".lake",
+    ".oss-scanner",
+    "assets",
+    "benches",
+    "ci",
+    "component-model",
+    "docs",
+    "misc_testsuite",
+    "neg",
+    "spec_testsuite",
+    "supply-chain",
+    "wasi-testsuite"
+  ],
+  "bugs": [
+    {
+      "id": "H1",
+      "category": "Historical",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/h1_revert_5463b7087e_spillslot_24bit.diff",
+      "patch_sha256": "605d2de583d6f77e1b324ee5f0b50661444c5b6a744bea9e99b9786f5980b83d",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_h1_spillslot_24bit_alias"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H1.disproof",
+      "expected_witness_token": "WITNESS_H1_SPILLSLOT_24BIT_ALIAS"
+    },
+    {
+      "id": "H2",
+      "category": "Historical",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/h2_revert_5ecf29854a_x64_jmprel32_neg.diff",
+      "patch_sha256": "863e408b4163f8f1cf84a1daa17d14a3d03eb38d501786d24cf496b8a92f5555",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_h2_x64_jmprel32_neg_wrap"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H2.disproof",
+      "expected_witness_token": "WITNESS_H2_X64_JMPREL32_NEG_WRAP"
+    },
+    {
+      "id": "H3",
+      "category": "Historical",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/h3_revert_32e92403cb_aarch64_regscaled.diff",
+      "patch_sha256": "d66d0ee9da124f1da9b9dbb2e04d63d550e2b82840c1d3038fb346027fb94c33",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_h3_aarch64_regscaled_shift_ty"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H3.disproof",
+      "expected_witness_token": "WITNESS_H3_AARCH64_REGSCALED_SHIFT_TY"
+    },
+    {
+      "id": "H4",
+      "category": "Historical",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/h4_revert_v43_ssa_value_bitpack.diff",
+      "patch_sha256": "c68558def5c45200ef1b1eac5694ec89893e92c7d8dbf731ffa62d765b5310e5",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_h4_ssa_value_bitpack_overflow"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H4.disproof",
+      "expected_witness_token": "WITNESS_H4_SSA_VALUE_BITPACK_OVERFLOW"
+    },
+    {
+      "id": "H5",
+      "category": "Historical",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/h5_revert_df2f54e27a_licm_fuel.diff",
+      "patch_sha256": "5b9e7cde0e603944593d80049fb3bea273e5703ce8e86fd81583c9943b795c7e",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_h5_licm_fuel_amplification"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H5.disproof",
+      "expected_witness_token": "WITNESS_H5_LICM_FUEL_AMPLIFICATION"
+    },
+    {
+      "id": "H6",
+      "category": "Historical",
+      "mode": "patch_must_fail",
+      "patch": "patches/historical/h6_revert_6a523e52ec_bulkmem_spectre.diff",
+      "patch_sha256": "05a90abe95b9dd05a487e55c3334fbb27877a369492beb6381c885c58f68314a",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_h6_bulkmem_spectre_bypass"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H6.disproof",
+      "expected_witness_token": "WITNESS_H6_BULKMEM_SPECTRE_BYPASS"
+    },
+    {
+      "id": "M1",
+      "category": "Mutants",
+      "mode": "patch_must_fail",
+      "patch": "patches/mutants/m1_drop_5ecf29854a_machbuf_curoff_veneer.diff",
+      "patch_sha256": "6c8e389a2fbc7fd5fd895468cf92a3278edcc64861651e49fb7fd74da756b917",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_m1_machbuf_curoff_veneer_order"
+      ],
+      "lean_disproof_theorem": "BugInjection.Mutants.M1.disproof",
+      "expected_witness_token": "WITNESS_M1_MACHBUF_CUROFF_VENEER_ORDER"
+    },
+    {
+      "id": "M2",
+      "category": "Mutants",
+      "mode": "patch_must_fail",
+      "patch": "patches/mutants/m2_drop_5ecf29854a_aarch64_addend_check.diff",
+      "patch_sha256": "a297c681d8cc7d4407b7f3c8c6abfb80f6fece80c08f6dc31f9889ad51f51d72",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_m2_addend_wrapping_overflow"
+      ],
+      "lean_disproof_theorem": "BugInjection.Mutants.M2.disproof",
+      "expected_witness_token": "WITNESS_M2_ADDEND_WRAPPING_OVERFLOW"
+    },
+    {
+      "id": "M3",
+      "category": "Mutants",
+      "mode": "patch_must_fail",
+      "patch": "patches/mutants/m3_raise_5463b7087e_spillslot_halfspace.diff",
+      "patch_sha256": "a36d76157135b6aeb058730110ed17284e4569b0c3093c7ce196d94d68d4a2cd",
+      "cargo_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--test",
+        "bug_injection_witnesses",
+        "test_witness_m3_spillslot_halfspace_collision"
+      ],
+      "lean_disproof_theorem": "BugInjection.Mutants.M3.disproof",
+      "expected_witness_token": "WITNESS_M3_SPILLSLOT_HALFSPACE_COLLISION"
+    }
+  ]
+}
