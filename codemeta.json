@@ -6,6 +6,8 @@
   "datePublished": "2026-12-20",
   "dateModified": "2026-12-20",
   "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/wasmtime-codecert",
+  "identifier": "https://doi.org/10.5281/zenodo.25448868",
   "url": "https://jordanendres.com",
   "programmingLanguage": [
     "Lean 4",

@@ -12,6 +12,8 @@
 
 # WasmtimeCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for `bytecodealliance/wasmtime` (Cranelift)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25448868.svg)](https://doi.org/10.5281/zenodo.25448868) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Pure-`Init` Lean 4 (`v4.37.0`, `0` Mathlib, `0 sorry`) real-code formal verification of the
 deployed Rust Cranelift compiler sandbox core in **`bytecodealliance/wasmtime`** (`main@150776ea0b44aca413f97aa259968c9c7da83649`,
 `53.0.0-dev`, post-`v51.0.2` security baseline; `cranelift-codegen` + `cranelift-entity`,
